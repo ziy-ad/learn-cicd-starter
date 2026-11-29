@@ -24,5 +24,10 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
+      - name: Install staticcheck
+        run: go install honnef.co/go/tools/cmd/staticcheck@latest
+      
       - name: lint
-        run: test -z $(go fmt ./...)
+        run: |
+          test -z $(go fmt ./...)
+          go run honnef.co/go/tools/cmd/staticcheck@latest ./...
